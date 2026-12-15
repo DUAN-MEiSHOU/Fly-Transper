@@ -3,6 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f6fa">
+<link rel="icon" href="/fly.png">
+<link rel="apple-touch-icon" href="/fly.png">
+<meta name="apple-mobile-web-app-title" content="轻传 Fly">
 <title>轻传 · Fly</title>
 <style>
 *{box-sizing:border-box}
@@ -70,6 +73,39 @@ section,article{padding:16px}.hint{display:none}textarea{margin-top:12px}button,
 #clip{margin-right:auto}
 #clip:disabled{opacity:.6}
 @media(max-width:530px){#clip{display:none}}
+.logo{padding:0;box-shadow:0 4px 9px #354adc1f;background:transparent;border-radius:10px}
+body{background:radial-gradient(ellipse at top left,#e8eeff,transparent 57%),#f6f8fc;min-height:100vh;--blue:#3454e8}
+.brand span{font:700 22px/1 "Segoe UI",sans-serif;letter-spacing:-.5px}
+.devices{height:auto;width:95%;margin:0 auto 18px;display:block}
+.status{padding:5px 12px;border-radius:18px;background:#e9eef9;font-size:13px}
+.status.online{background:#dcf6ed}
+#network{border:0;text-align:center;padding:0;margin:12px auto 0}
+#network summary{color:var(--blue)}
+#address{font:14px Consolas,monospace}
+#tip{margin:0 auto 14px;text-align:center;color:var(--blue)}
+kbd{display:inline-block;padding:1px 5px;background:#f1f4fd;border-radius:5px;border:1px solid var(--line);font:12px "Segoe UI",sans-serif}
+#shortcutRow{font-weight:600}
+#hot{cursor:pointer}
+.primary{background:linear-gradient(115deg,#416cff,#3845d9);box-shadow:0 3px 8px #3345d727}
+#drop:focus-within{border-color:#c3d2fb}
+#clip{background:transparent}
+.meta svg{color:var(--blue)}
+#toast{overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:920px){#clip,#help{display:none}}
+@media(max-width:400px){.brand{gap:5px}.brand span{font-size:17px}.status{padding:5px 8px}.primary{padding:10px 14px}}
+@media(prefers-color-scheme:dark){
+ body{background:#101525;color:#ebefff;--dim:#a6b4d2;--line:#313c58;--blue:#9bb4ff;color-scheme:dark}
+ section,article,aside,#off{background:#1a2237}
+ aside{background:linear-gradient(#242f53,#1a2237 50%)}
+ .status,button,a,kbd,#count,.file svg{background:#283659;color:#becdff}
+ .status.online{background:#173933;color:#6be4c5}
+ #ip{color:var(--dim)}
+ textarea{background:#10192d}
+ #empty{border-color:var(--line)}
+ .drag:after{background:#1a2543fa}
+ .primary{color:white}
+ #toast{background:#e5ecff;color:#131e39}
+}
 </style>
 <svg style="display:none"><defs>
 <symbol id="plane" viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 4 8zM10 13 21 3"/></symbol>
@@ -82,23 +118,36 @@ section,article{padding:16px}.hint{display:none}textarea{margin-top:12px}button,
 <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
 </defs></svg>
 <main id="app">
-<header><div class="brand"><svg class="logo"><use href="#plane"/></svg>轻传<span>Fly</span></div><div class="status" id="status">正在连接</div><button id="quit" class="secondary" hidden>退出</button></header>
+<header><div class="brand"><img class="logo" src="/fly.png" alt="">轻传<span>Fly</span></div><div class="status" id="status">正在连接</div><button id="quit" class="secondary" hidden>退出</button></header>
 <section id="off" hidden></section>
 <div class="layout" id="layout" hidden>
 <aside id="side" hidden>
 <div id="invite"><h2>首次扫码配对</h2><p>手机和电脑需连接同一局域网</p>
 <img id="qr" alt="连接二维码"><div id="ip"></div>
 <button id="share"><svg><use href="#copy"/></svg>复制配对链接</button><small>只允许一个浏览器配对，请勿分享</small></div>
-<div id="known" hidden><h2>已记住这台手机</h2><p>用原来的 Safari 打开书签即可自动连接</p><small id="address"></small></div>
-<button id="forget" style="margin:15px auto 0">更换配对码</button>
+<div id="known" hidden>
+<svg class="devices" viewBox="0 0 220 104" aria-hidden="true">
+ <defs><linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#86cbff"/><stop offset="1" stop-color="#4458f0"/></linearGradient></defs>
+ <g stroke-width="3" stroke="#3044af">
+ <rect x="129" y="29" width="79" height="53" rx="6" fill="#dae9ff"/>
+ <path d="M136 37h65v38h-65z" fill="url(#glass)" stroke="none"/>
+ <path d="M122 82h93l-6 7h-81z" fill="#acbeff"/>
+ <rect x="8" y="16" width="40" height="74" rx="8" fill="url(#glass)"/>
+ <path d="M23 22h10m-11 62h12" stroke="white" stroke-width="2"/>
+ </g>
+ <path d="M55 66Q92 29 120 56" stroke="#7287ed" stroke-dasharray="3 6" stroke-width="2.5"/>
+ <g transform="translate(71 5) rotate(6 20 20)"><path d="M0 16 44 1 29 37 17 26 9 34 10 21Z" fill="#415cff" stroke="#415cff"/><path d="M10 21 44 1 17 26 9 34Z" fill="#b6f4ff" stroke="none"/></g>
+</svg>
+<h2>已记住这台手机</h2><p>下次打开 Safari 书签即可重连</p><details id="network"><summary>查看局域网地址</summary><small id="address"></small></details></div>
+<button id="forget" class="secondary" style="margin:8px auto 0">更换配对码</button>
 <label id="shortcutRow"><input type="checkbox" id="hot"> 全局快捷发送</label>
-<small>复制文字后，按 Ctrl + Alt + J<br>直接发送到当前会话</small>
+<small>复制文字后按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>J</kbd></small>
 <details><summary>扫码后打不开？</summary><p>确认两台设备在同一 Wi-Fi 下，允许轻传通过 Windows 专用网络防火墙。若使用代理或 VPN，请让局域网流量直连。访客网络可能禁止设备互访。切换网络后请重启轻传。</p></details>
 </aside>
 <div id="board">
-<p id="tip" hidden>已配对 · 将此页收藏到 Safari，下次打开即可连接。</p>
+<p id="tip" hidden>已配对，收藏此页即可自动重连。</p>
 <section id="drop">
-<div class="row"><h2 id="heading">发送到电脑</h2><span class="hint" id="help">支持拖放文件 · Ctrl + Enter 发送文字</span></div>
+<div class="row"><h2 id="heading">发送到电脑</h2><span class="hint" id="help">拖放文件 · Ctrl + Enter 发送文字</span></div>
 <textarea id="input" rows="4" placeholder="在这里输入或粘贴文字…" aria-label="发送文字"></textarea>
 <div class="row"><button id="pick"><svg><use href="#plus"/></svg>选择文件</button>
 <button id="clip" hidden><svg><use href="#copy"/></svg>发送剪贴板文字</button>
@@ -109,7 +158,7 @@ section,article{padding:16px}.hint{display:none}textarea{margin-top:12px}button,
 <div class="row history"><h2>传输记录 <span id="count">0</span></h2><span class="hint" style="display:block" id="usage">0 B / 2 GB</span></div>
 <div id="empty"><svg><use href="#box"/></svg>收发的文字和文件会出现在这里</div>
 <div id="feed"></div>
-<footer>仅限可信局域网 · HTTP 明文传输<br>请及时保存文件。电脑页面断开约 2 分钟后自动退出并清空记录</footer>
+<footer>轻传 Fly 3.1.0 · 仅限可信局域网 · HTTP 明文传输<br>请及时保存文件。电脑页面断开约 2 分钟后自动退出并清空记录</footer>
 </div></div></main>
 <div role="status" id="toast" hidden></div>
 <script src="/sha256.js"></script>

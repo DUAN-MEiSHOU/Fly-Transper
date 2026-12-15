@@ -1,0 +1,36 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="轻传 Fly" Manufacturer="DUAN-MEiSHOU" Language="2052" Codepage="936" Version="$(var.Version)" UpgradeCode="9be9e0df-07da-48cc-a57a-59c43605e087" Scope="perUser">
+    <SummaryInformation Codepage="936" Description="轻传 Fly 局域网传输" />
+    <MajorUpgrade DowngradeErrorMessage="已安装更新版本的轻传。" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+    <Icon Id="FlyIcon.ico" SourceFile="assets\fly.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="FlyIcon.ico"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/DUAN-MEiSHOU/Fly-Transper"/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="Programs" Name="Programs">
+        <Directory Id="INSTALLDIR" Name="FlyTransfer">
+          <Component Id="Application" Guid="5904a4e3-855f-4d65-955b-f40f24b2a360">
+            <File Id="FlyExe" Source="output\Fly.exe"/>
+            <RegistryValue Root="HKCU" Key="Software\FlyTransfer" Name="Path" Type="string" Value="[INSTALLDIR]" KeyPath="yes"/>
+            <RemoveFolder Id="RemoveInstallDir" On="uninstall"/>
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="Menu" Guid="c418286f-f2cb-48ec-878d-39ce838ddbcf">
+        <Shortcut Id="MenuFly" Name="轻传 Fly" Target="[#FlyExe]" WorkingDirectory="INSTALLDIR" Icon="FlyIcon.ico"/>
+        <RegistryValue Root="HKCU" Key="Software\FlyTransfer" Name="Menu" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="Desktop" Guid="60327f22-063e-4bad-898e-02ffec19dd49">
+        <Shortcut Id="DesktopFly" Name="轻传 Fly" Target="[#FlyExe]" WorkingDirectory="INSTALLDIR" Icon="FlyIcon.ico"/>
+        <RegistryValue Root="HKCU" Key="Software\FlyTransfer" Name="Desktop" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </StandardDirectory>
+    <Feature Id="Fly" Title="轻传 Fly">
+      <ComponentRef Id="Application"/><ComponentRef Id="Menu"/><ComponentRef Id="Desktop"/>
+    </Feature>
+  </Package>
+</Wix>

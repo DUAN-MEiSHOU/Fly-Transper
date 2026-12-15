@@ -28,6 +28,9 @@ import (
 //go:embed index.html
 var page []byte
 
+//go:embed assets/fly.png
+var logo []byte
+
 //go:embed third_party/sha256.min.js
 var shaJS []byte
 
@@ -102,6 +105,11 @@ func (s *room) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	path := r.URL.Path
+	if path == "/fly.png" && r.Method == "GET" {
+		h.Set("Content-Type", "image/png")
+		w.Write(logo)
+		return
+	}
 	if path == "/" && r.Method == "GET" {
 		h.Set("Content-Type", "text/html; charset=utf-8")
 		w.Write(page)
@@ -445,12 +453,16 @@ func main() {
 	}
 	go srv.Serve(local)
 	link := "http://" + s.local + "/#" + s.admin
+	var trayExit chan struct{}
 	if test {
 		fmt.Println(link)
 	} else {
 		if event != 0 {
 			go s.awaitLaunch(event, link)
 		}
+		ready := make(chan bool, 1)
+		trayExit = make(chan struct{})
+		go func() { defer close(trayExit); s.tray(link, ready) }()
 		openPage(link)
 	}
 	tick := time.NewTicker(5 * time.Second)
@@ -472,6 +484,12 @@ func main() {
 			s.disableShortcut()
 			s.Unlock()
 			srv.Close()
+			if trayExit != nil {
+				select {
+				case <-trayExit:
+				case <-time.After(500 * time.Millisecond):
+				}
+			}
 			for i := 0; i < 50; i++ {
 				s.Lock()
 				done := s.busy == 0

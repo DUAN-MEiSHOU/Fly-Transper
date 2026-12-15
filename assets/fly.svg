@@ -1,0 +1,19 @@
+<svg viewBox="0 0 256 256" width="256" height="256" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="sky" x1=".2" y1="0" x2=".76" y2="1">
+   <stop stop-color="#5999ff"/><stop offset=".48" stop-color="#385bfa"/><stop offset="1" stop-color="#3125ba"/>
+  </linearGradient>
+  <linearGradient id="wing" x2=".3" y2="1">
+   <stop stop-color="#fff"/><stop offset="1" stop-color="#d4e7ff"/>
+  </linearGradient>
+  <linearGradient id="fold" x1="0" y1="1" x2="1" y2="0">
+   <stop stop-color="#68f5fd"/><stop offset="1" stop-color="#3a93ff"/>
+  </linearGradient>
+ </defs>
+ <rect x="3" y="3" width="250" height="250" rx="59" fill="url(#sky)"/>
+ <path d="M39 119Q30 114 42 109L211 53Q222 50 218 63L164 209Q160 217 152 211L115 180 82 206 82 138Z" fill="#221bad" opacity=".45"/>
+ <path d="M83 131 83 196 134 157 213 50Z" fill="url(#fold)"/>
+ <path d="M83 196 103 144 137 158Z" fill="#2161cf"/>
+ <path d="M40 111Q31 106 43 101L210 46Q219 43 217 51L83 131Z" fill="url(#wing)"/>
+ <path d="M103 144 212 46Q221 44 217 56L163 199Q160 207 153 201Z" fill="white"/>
+</svg>

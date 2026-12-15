@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"syscall"
 	"testing"
@@ -121,5 +122,30 @@ func TestPairingLifecycle(t *testing.T) {
 	}
 	if len(s.items) > 0 || call(s, false, "/state", k, id).Code != 401 || makeRoom().paired {
 		t.Fatal("retained state")
+	}
+}
+
+func TestTrayLifecycle(t *testing.T) {
+	if testing.Short() || os.Getenv("FLY_TEST_TRAY") != "1" {
+		t.Skip("interactive Windows desktop required")
+	}
+	r := &room{done: make(chan struct{})}
+	ready := make(chan bool, 1)
+	finished := make(chan struct{})
+	go func() { defer close(finished); r.tray("about:blank", ready) }()
+	defer r.stop()
+	select {
+	case ok := <-ready:
+		if !ok {
+			t.Fatal("notification icon registration failed")
+		}
+	case <-time.After(4 * time.Second):
+		t.Fatal("registration timed out")
+	}
+	r.stop()
+	select {
+	case <-finished:
+	case <-time.After(3 * time.Second):
+		t.Fatal("tray did not exit")
 	}
 }

@@ -28,6 +28,23 @@ try:
   m.goto(link)
   m.locator('#input').wait_for()
   a.locator('#known').wait_for()
+  if '--docs' in sys.argv:
+   a.set_viewport_size({'width':1110,'height':830})
+   m.fill('#input','周末去海边，路线和集合地点都放在行程单里了。')
+   m.click('#send')
+   a.get_by_text('周末去海边',exact=False).wait_for()
+   a.set_input_files('#files',{'name':'海边两日游 · 行程单.pdf','mimeType':'application/pdf','buffer':bytes(384000)})
+   m.locator('.file').filter(has_text='海边两日游').wait_for()
+   a.wait_for_timeout(3300)
+   assert not a.locator('#address').is_visible() and not a.locator('#qr').is_visible()
+   a.screenshot(path='docs/desktop.png',full_page=True)
+   m.emulate_media(color_scheme='dark')
+   m.screenshot(path='docs/mobile.png',full_page=True)
+   a.on('dialog',lambda d:d.accept())
+   a.click('#quit')
+   p.wait(timeout=5)
+   b.close()
+   sys.exit(0)
   guest=b.new_page()
   guest.goto(link)
   guest.get_by_text('电脑已绑定其他浏览器',exact=False).wait_for(timeout=4000)
@@ -109,5 +126,3 @@ try:
   b.close()
 finally:
  if p.poll() is None:p.terminate()
-
-
