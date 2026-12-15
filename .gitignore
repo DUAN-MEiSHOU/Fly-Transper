@@ -1,0 +1,7 @@
+/output/
+*.exe
+*.dat
+*.log
+__pycache__/
+*.pyc
+.env

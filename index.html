@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fa">
+<title>轻传 · Fly</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f5f6fa;color:#202940;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--blue:#4056dc;--line:#e6e9f0;--dim:#69748b}
+main{width:min(990px,92%);margin:0 auto 48px}
+header,.row,.brand,button,a,.file,.status{display:flex;align-items:center;gap:9px}
+header{height:102px;gap:20px}
+.brand{font-size:23px;font-weight:700;margin-right:auto;letter-spacing:1px}
+.brand span{font:italic 700 19px Georgia;color:var(--blue)}
+svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo{width:40px;height:40px;border-radius:13px;color:white;background:linear-gradient(145deg,#6a80ff,#354adc);padding:7px;box-shadow:0 4px 9px #354adc25}
+.status{font-size:14px;color:var(--dim)}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#a4adc2;box-shadow:0 0 0 4px #dde0eb66}
+.online{color:#09775e}.online:before{background:#17ac84;box-shadow:0 0 0 4px #17ac8418}
+.layout{display:grid;grid-template-columns:282px 1fr;gap:24px;align-items:start}
+.mobile{max-width:690px}.mobile .layout{display:block}
+section,aside{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 5px 16px #30396505}
+aside{text-align:center;background:linear-gradient(#edf0ff,#fff 50%);padding:30px 20px}
+h2{font-size:18px;line-height:1.4;margin:0;font-weight:650}
+p,small,.hint{color:var(--dim);font-size:13px;margin:7px 0}
+#qr{display:block;width:202px;max-width:100%;margin:20px auto 16px;border-radius:16px;box-shadow:0 4px 20px #3039650c;image-rendering:pixelated}
+#ip{font:14px Consolas,monospace;letter-spacing:.3px;color:#485470;margin-bottom:10px}
+details{font-size:13px;text-align:left;color:var(--dim);margin:22px 0 0;border-top:1px solid var(--line);padding-top:17px}
+summary{cursor:pointer}
+button,a{justify-content:center;border:0;cursor:pointer;background:#eef1ff;color:var(--blue);text-decoration:none;border-radius:11px;padding:10px 15px;font:inherit;font-size:14px;font-weight:550;white-space:nowrap}
+button:hover,a:hover{filter:brightness(.96)}
+button:disabled{opacity:.5;cursor:default}
+.secondary{background:transparent;color:var(--dim);padding:7px}
+.primary{background:var(--blue);color:white;padding:10px 21px}
+#share{margin:auto;background:transparent}
+.row{justify-content:space-between}
+textarea{width:100%;margin:17px 0 9px;resize:vertical;min-height:105px;background:#f8f9fc;border:1px solid var(--line);border-radius:14px;padding:15px;outline:none;font-family:inherit;font-size:16px;line-height:1.6;color:inherit}
+textarea:focus{border-color:#7c89ef}
+textarea::placeholder{color:#8d96ab}
+#drop{position:relative}
+.drag:after{content:"松开即可发送文件";display:grid;place-items:center;background:#f1f3fffa;border:2px dashed var(--blue);color:var(--blue);position:absolute;inset:0;border-radius:20px;z-index:2}
+#progress{margin-top:12px;overflow-wrap:anywhere;color:var(--blue);font-size:14px}
+progress{width:100%;height:7px;accent-color:var(--blue)}
+.history{margin:29px 2px 15px}
+#count{font-size:13px;border-radius:8px;background:#e7eaf3;padding:2px 8px;margin-left:6px;vertical-align:2px;color:#65708a}
+#empty{text-align:center;padding:36px 5px;color:var(--dim);font-size:14px;border:1px dashed #cdd3e0;border-radius:18px}
+#empty svg{width:36px;height:36px;color:#96a3c7;display:block;margin:0 auto 12px;stroke-width:1.4}
+article{border-radius:17px;background:white;border:1px solid var(--line);padding:14px 19px 17px;margin-bottom:12px}
+.meta{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px;margin-bottom:9px}
+.meta svg{width:16px}
+.meta .secondary{margin-left:auto;padding:4px}
+.meta .secondary:hover{color:#c53944}
+.content{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;user-select:text}
+.file{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.file svg{width:38px;height:42px;padding:8px;background:#f0f2ff;color:var(--blue);border-radius:10px}
+small{display:block;margin:2px 0;font-weight:400}
+footer{text-align:center;margin:18px 0;color:var(--dim);font-size:12px}
+#toast{position:fixed;bottom:10%;left:50%;transform:translateX(-50%);background:#212d48;color:white;border-radius:12px;padding:11px 19px;width:max-content;max-width:90%;z-index:4}
+#off{text-align:center;padding:50px 10px}
+@media(max-width:760px){
+.layout{display:flex;flex-direction:column}aside{width:100%}#board{width:100%}
+header{height:78px;gap:9px}.brand{font-size:20px}.logo{width:34px;height:34px}.status{font-size:13px}
+section,article{padding:16px}.hint{display:none}textarea{margin-top:12px}button,a{padding:10px 13px}
+.history{margin-top:23px}#empty{padding:27px 6px}
+}
+
+#shortcutRow{display:block;border-top:1px solid var(--line);padding-top:17px;margin-top:17px;font-size:14px;cursor:pointer}
+#hot{accent-color:var(--blue);vertical-align:-1px}
+#clip{margin-right:auto}
+#clip:disabled{opacity:.6}
+@media(max-width:530px){#clip{display:none}}
+</style>
+<svg style="display:none"><defs>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 4 8zM10 13 21 3"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5q0-2 2-2h10q1 0 1 2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6m-6 4h4"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M2 13 6 5h12l4 8v6H2zM2 13h6l2 3h4l2-3h6"/></symbol>
+<symbol id="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4 0v-4"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+</defs></svg>
+<main id="app">
+<header><div class="brand"><svg class="logo"><use href="#plane"/></svg>轻传<span>Fly</span></div><div class="status" id="status">正在连接</div><button id="quit" class="secondary" hidden>退出</button></header>
+<section id="off" hidden></section>
+<div class="layout" id="layout" hidden>
+<aside id="side" hidden>
+<div id="invite"><h2>首次扫码配对</h2><p>手机和电脑需连接同一局域网</p>
+<img id="qr" alt="连接二维码"><div id="ip"></div>
+<button id="share"><svg><use href="#copy"/></svg>复制配对链接</button><small>只允许一个浏览器配对，请勿分享</small></div>
+<div id="known" hidden><h2>已记住这台手机</h2><p>用原来的 Safari 打开书签即可自动连接</p><small id="address"></small></div>
+<button id="forget" style="margin:15px auto 0">更换配对码</button>
+<label id="shortcutRow"><input type="checkbox" id="hot"> 全局快捷发送</label>
+<small>复制文字后，按 Ctrl + Alt + J<br>直接发送到当前会话</small>
+<details><summary>扫码后打不开？</summary><p>确认两台设备在同一 Wi-Fi 下，允许轻传通过 Windows 专用网络防火墙。若使用代理或 VPN，请让局域网流量直连。访客网络可能禁止设备互访。切换网络后请重启轻传。</p></details>
+</aside>
+<div id="board">
+<p id="tip" hidden>已配对 · 将此页收藏到 Safari，下次打开即可连接。</p>
+<section id="drop">
+<div class="row"><h2 id="heading">发送到电脑</h2><span class="hint" id="help">支持拖放文件 · Ctrl + Enter 发送文字</span></div>
+<textarea id="input" rows="4" placeholder="在这里输入或粘贴文字…" aria-label="发送文字"></textarea>
+<div class="row"><button id="pick"><svg><use href="#plus"/></svg>选择文件</button>
+<button id="clip" hidden><svg><use href="#copy"/></svg>发送剪贴板文字</button>
+<input type="file" multiple hidden id="files">
+<button id="send" class="primary"><svg><use href="#plane"/></svg>发送文字</button></div>
+<div id="progress" hidden><div id="task"></div><progress id="bar" max="100"></progress></div>
+</section>
+<div class="row history"><h2>传输记录 <span id="count">0</span></h2><span class="hint" style="display:block" id="usage">0 B / 2 GB</span></div>
+<div id="empty"><svg><use href="#box"/></svg>收发的文字和文件会出现在这里</div>
+<div id="feed"></div>
+<footer>仅限可信局域网 · HTTP 明文传输<br>请及时保存文件。电脑页面断开约 2 分钟后自动退出并清空记录</footer>
+</div></div></main>
+<div role="status" id="toast" hidden></div>
+<script src="/sha256.js"></script>
+<script src="/app.js"></script>
+</html>
