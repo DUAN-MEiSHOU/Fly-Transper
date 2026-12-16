@@ -14,6 +14,8 @@
 
 Windows x64　 ·　 iPhone Safari　 ·　 免登录　 ·　 无云端中转
 
+[MIT 开源许可](LICENSE)
+
 </div>
 
 ## 选择一个版本
@@ -88,6 +90,10 @@ python -X utf8 smoke.py output/Fly.exe --idle
 
 浏览器测试需要 Chrome、Python Playwright、NumPy、OpenCV 和可用的私有 IPv4。测试端口为 43828，配对文件单独存放。将 --idle 改成 --docs 可重新生成两端截图。图标源文件为 assets/fly.svg，使用 Node.js 和 sharp 运行 packaging/icon.cjs 可重新导出 PNG 和多尺寸 ICO。
 
-第三方组件包括 [go-qrcode](LICENSE-qrcode.txt) 和 [js-sha256 0.11.1](third_party/LICENSE-sha256.txt)，均使用 MIT 许可。
-
 </details>
+
+## 开源许可
+
+轻传的源码和项目自有文档采用 [MIT 许可证](LICENSE)。使用、修改或分发时请保留版权和许可声明。
+
+第三方组件沿用各自的 MIT 许可声明。[go-qrcode](LICENSE-qrcode.txt) · [js-sha256 0.11.1](third_party/LICENSE-sha256.txt)
